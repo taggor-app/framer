@@ -1,0 +1,67 @@
+/*
+ * Styles of the Taggor plugin's window. Colors, inputs and buttons come from Framer's
+ * own sheet (@framer/plugin/framer.css, light and dark); this file only lays the forms out.
+ */
+#taggor-plugin {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 15px;
+}
+
+#taggor-plugin section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#taggor-plugin h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#taggor-plugin label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#taggor-plugin input[type="text"],
+#taggor-plugin select,
+#taggor-plugin textarea {
+  width: 100%;
+}
+
+#taggor-plugin input[type="text"],
+#taggor-plugin textarea {
+  font-family: ui-monospace, monospace;
+}
+
+#taggor-plugin textarea {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+#taggor-plugin p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+#taggor-plugin .taggor-hint {
+  color: var(--framer-color-text-tertiary);
+}
+
+#taggor-plugin .taggor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#taggor-plugin .taggor-actions button {
+  flex: 1;
+}
+
+#taggor-plugin .taggor-error {
+  color: var(--framer-color-text-error, #e03131);
+}
