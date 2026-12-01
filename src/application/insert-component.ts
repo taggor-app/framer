@@ -21,6 +21,11 @@ export interface InsertRequest {
   readonly tag: string;
   /** The attribute lines (`domain/attributes.ts`). */
   readonly attributes: string;
+  /**
+   * The site key of the chosen environment, or `null` when there is none: it goes into the
+   * instance's hidden control, so the editor can load that key's loader (`code-component/preview.ts`).
+   */
+  readonly siteKey?: string | null;
 }
 
 /** What inserting did. */
@@ -53,7 +58,11 @@ export async function insertComponent(
   if (!framer.allows("insertComponent")) return { ok: false, reason: "not_allowed" };
   const file = await ensureCodeFile(framer, code);
   if (file.componentUrl === null) return { ok: false, reason: "no_component" };
-  await framer.addComponent(file.componentUrl, { tag, attributes: request.attributes });
+  await framer.addComponent(file.componentUrl, {
+    tag,
+    attributes: request.attributes,
+    ...(request.siteKey == null ? {} : { siteKey: request.siteKey }),
+  });
   return { ok: true, tag };
 }
 

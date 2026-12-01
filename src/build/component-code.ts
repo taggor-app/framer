@@ -1,6 +1,6 @@
 /**
  * Builds the text of the code file the plugin adds to a Framer project: the code
- * component of `code-component/taggor-component.ts` and everything it imports (the shared tag
+ * component of `code-component/taggor-component.tsx` and everything it imports (the shared tag
  * and attribute rules included), bundled by esbuild into one readable ES module that imports
  * only `react` and `framer`, the two modules Framer provides to a code file (the sources import a
  * stand-in, `code-component/framer-library.ts`, which this build swaps for `framer`). One source
@@ -23,7 +23,7 @@ export const SOURCE_CONDITIONS: readonly string[] = ["taggor-source"];
 /** The modules a Framer code file may import and this bundle leaves as imports. */
 export const FRAMER_PROVIDED_MODULES: readonly string[] = ["react", "framer"];
 
-const ENTRY = join(import.meta.dirname, "..", "code-component", "taggor-component.ts");
+const ENTRY = join(import.meta.dirname, "..", "code-component", "taggor-component.tsx");
 
 /** The first lines of the file: what it is, for whoever opens it in Framer. */
 const BANNER = [
@@ -62,6 +62,8 @@ export async function buildComponentCode(): Promise<string> {
         },
       },
     ],
+    // Framer reports a code file's component only when it returns JSX: keep the JSX.
+    jsx: "preserve",
     minify: false,
     legalComments: "inline",
     banner: { js: BANNER },

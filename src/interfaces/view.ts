@@ -259,7 +259,7 @@ export function mountPlugin(root: HTMLElement, dependencies: PluginDependencies)
       insertNotice(
         await insertComponent(
           framer,
-          { tag: tag.value, attributes: attributes.value },
+          { tag: tag.value, attributes: attributes.value, siteKey: activeSiteKey(settings()) },
           dependencies.componentCode,
         ),
       ),
